@@ -2,11 +2,20 @@
 var slug=new URLSearchParams(location.search).get('p'), host=document.getElementById('proj');
 var p=(window.PROJECTS||[]).filter(function(x){return x.slug===slug})[0];
 var soundButton=document.getElementById('cSound'), bgm=document.getElementById('bgm');
+var backLink=document.querySelector('.proj-back');
+if(backLink){
+  var returnParams=new URLSearchParams(location.search), backUrl=new URL('index.html',location.href);
+  ['returnX','returnY','returnFilter'].forEach(function(key){
+    if(returnParams.has(key))backUrl.searchParams.set(key,returnParams.get(key));
+  });
+  backUrl.hash='projects';
+  backLink.href=backUrl.href;
+}
 if(bgm)bgm.volume=.5;
 soundButton.onclick=function(){
   var on=soundButton.getAttribute('aria-pressed')!=='true';
   soundButton.setAttribute('aria-pressed',on);
-  soundButton.textContent=on?'Sound off':'Sound on';
+  soundButton.textContent=on?'Turn sound off':'Turn sound on';
   if(on)MUSIC.play().catch(function(e){console.error('Could not play the background music:',e)});
   else MUSIC.pause();
 };
