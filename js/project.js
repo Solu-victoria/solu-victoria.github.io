@@ -1,6 +1,15 @@
 (function(){
 var slug=new URLSearchParams(location.search).get('p'), host=document.getElementById('proj');
 var p=(window.PROJECTS||[]).filter(function(x){return x.slug===slug})[0];
+var soundButton=document.getElementById('cSound'), bgm=document.getElementById('bgm');
+if(bgm)bgm.volume=.5;
+soundButton.onclick=function(){
+  var on=soundButton.getAttribute('aria-pressed')!=='true';
+  soundButton.setAttribute('aria-pressed',on);
+  soundButton.textContent=on?'Sound off':'Sound on';
+  if(on)MUSIC.play().catch(function(e){console.error('Could not play the background music:',e)});
+  else MUSIC.pause();
+};
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 if(!p){host.innerHTML='<h1>Project not found</h1><p><a href="index.html#projects">Back to all projects</a></p>';return}
 document.title=p.title+' | Victoria Soluchukwu Ofuasia';

@@ -4,21 +4,22 @@ var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){ret
 var SP=window.SPRITES, root=document.documentElement;
 var M={paused:false,sound:false,reduced:window.matchMedia('(prefers-reduced-motion: reduce)').matches};
 if(M.reduced) root.classList.add('reduce');
+var typingAudio=$('#typingSound'), heroInView=false, heroTyping=false;
+if(typingAudio)typingAudio.volume=.5;
+
+function syncTypingSound(){
+  if(!typingAudio)return;
+  if(M.sound&&!M.paused&&!M.reduced&&heroInView&&heroTyping){
+    if(typingAudio.paused)typingAudio.play().catch(function(e){if(e.name!=='AbortError')console.warn('Could not play the typing sound:',e)});
+  }else typingAudio.pause();
+}
+if(typingAudio)typingAudio.addEventListener('error',function(){console.error('Typing sound could not be loaded. Add a Pixabay MP3 at assets/audio/typing.mp3.')});
 
 /* ---------- one clock for everything: pausing it pauses typing, walking and frames ---------- */
 var tasks=new Set(), last=performance.now();
 function loop(t){var dt=M.paused?0:Math.min(t-last,60);last=t;
   tasks.forEach(function(k){if(k(dt)===true)tasks.delete(k)});requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
-
-/* ---------- sound: key clicks are synthesised, so there is nothing to license ---------- */
-var ac=null;
-function click(){ if(!M.sound||M.paused) return;
-  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();
-  var o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;
-  o.type='square';o.frequency.value=700+Math.random()*600;
-  g.gain.setValueAtTime(.035,n);g.gain.exponentialRampToValueAtTime(.0001,n+.04);
-  o.connect(g);g.connect(ac.destination);o.start(n);o.stop(n+.05);}catch(e){} }
 
 /* ---------- sprite helpers ---------- */
 function mk(name,parent,figH){
@@ -52,8 +53,8 @@ function walk(sp,x0,x1,dir,speed,done){var x=x0,t=0,i=-1,fr=[1,2,3,4,5,6,7];
 function wait(ms,fn){var t=0;return function(dt){t+=dt;if(t>=ms){fn();return true}}}
 
 /* ---------- scenes ---------- */
-function Scene(el,build){this.el=el;this.build=build;this.list=[];this.armed=false;this.started=false}
-Scene.prototype.run=function(k){this.list.push(k);tasks.add(k);return k};
+function Scene(el,build){this.el=el;this.build=build;this.list=[];this.armed=false;this.started=false;this.visible=true}
+Scene.prototype.run=function(k){var me=this,job=function(dt){return me.visible?k(dt):false};this.list.push(job);tasks.add(job);return job};
 Scene.prototype.kill=function(k){tasks.delete(k)};
 Scene.prototype.reset=function(){var me=this;this.list.forEach(function(k){tasks.delete(k)});this.list=[];this.started=false;
   if(this.el.clientHeight>0){this.el.innerHTML='<div class="ground"></div>';this.build(this)}};
@@ -67,9 +68,11 @@ var hero=new Scene($('#heroStage'),function(sc){
   if(M.reduced){wk.hide();tb.hide();ty.show();ty.frame(7);return}
   wk.place(-wk.w);
   sc.onGo=function(){
+    heroTyping=false;syncTypingSound();
     sc.run(walk(wk,-wk.w,end,1,speed,function(){
       wk.hide();tb.hide();ty.show();
-      sc.run(seq(ty,[0,1,2,3,4,5,6,7],300,{onDone:function(){sc.run(seq(ty,[6,7],150,{loop:true,onFrame:click}))}}));
+      heroTyping=true;syncTypingSound();
+      sc.run(seq(ty,[0,1,2,3,4,5,6,7],300,{onDone:function(){sc.run(seq(ty,[6,7],320,{loop:true}))}}));
     }));
   };
   sc.go();
@@ -88,13 +91,13 @@ var foot=new Scene($('#footStage'),function(sc){
   cs.place(left);tb.hide();ws.hide();wk.hide();
   var waveLeft=bodyX-SP.wave.cx*ws.s;ws.place(waveLeft);
   if(M.reduced){cs.hide();tb.show();ws.show();ws.frame(3);return}
-  var typing=sc.run(seq(cs,[0,1],170,{loop:true,onFrame:click}));
   sc.onGo=function(){
+    var typing=sc.run(seq(cs,[0,1],260,{loop:true}));
     sc.run(wait(2400,function(){
       sc.kill(typing);
-      sc.run(seq(cs,[2,3,4,5,6,7],190,{onDone:function(){
+      sc.run(seq(cs,[2,3,4,5,6,7],260,{onDone:function(){
         cs.hide();tb.show();ws.show();
-        sc.run(seq(ws,[0,1,2,3,4,5,6,7,3,4,5,6,7],220,{onDone:function(){
+        sc.run(seq(ws,[0,1,2,3,4,5,6,7,3,4,5,6,7],280,{onDone:function(){
           ws.hide();wk.place(bodyX+SP.walk.cx*wk.s,true);wk.show();
           sc.run(walk(wk,bodyX+SP.walk.cx*wk.s,0,-1,speed,function(){wk.hide()}));
         }}));
@@ -105,14 +108,22 @@ var foot=new Scene($('#footStage'),function(sc){
 
 var scenes=[hero,pick,foot];
 function inView(el,f){var r=el.getBoundingClientRect(),h=window.innerHeight,v=Math.min(r.bottom,h)-Math.max(r.top,0);return v>=Math.min(r.height*(f||.5),h*.5)}
-function rebuild(){scenes.forEach(function(s){s.reset();if(s===hero)return;if(!M.reduced&&inView(s.el,.5))s.go()})}
+function rebuild(){heroTyping=false;syncTypingSound();scenes.forEach(function(s){s.visible=inView(s.el,s===hero ? .1 : .5);s.reset();if(s!==hero&&s.visible&&!M.reduced)s.go()})}
 if('IntersectionObserver' in window){
+  var heroIo=new IntersectionObserver(function(es){es.forEach(function(e){if(e.target===hero.el){heroInView=e.intersectionRatio>=.1;hero.visible=heroInView;if(heroInView&&!M.reduced)hero.go();syncTypingSound()}})},{threshold:.1});
+  heroIo.observe(hero.el);
   var io=new IntersectionObserver(function(es){es.forEach(function(e){
-    if(e.isIntersecting){var s=scenes.filter(function(x){return x.el===e.target})[0];if(s&&!M.reduced)s.go()}})},{threshold:.55});
+    var s=scenes.filter(function(x){return x.el===e.target})[0];
+    if(s){s.visible=e.intersectionRatio>=.55;if(s.visible&&!M.reduced)s.go()}
+  })},{threshold:.55});
   [pick,foot].forEach(function(s){io.observe(s.el)});
-}
+}else window.addEventListener('scroll',function(){
+  scenes.forEach(function(s){s.visible=inView(s.el,s===hero ? .1 : .5);if(s.visible&&!M.reduced)s.go()});
+  heroInView=hero.visible;syncTypingSound()
+},{passive:true});
 window.addEventListener('load',rebuild);
 var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(rebuild,250)});
+window.addEventListener('load',function(){heroInView=inView(hero.el,.1);syncTypingSound()});
 
 /* ---------- typewriter ---------- */
 (function(){
@@ -121,7 +132,7 @@ var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeou
   tasks.add(function(dt){
     if(M.reduced){if(out.textContent!==ph[0])out.textContent=ph[0];return}
     acc+=dt;
-    if(mode==='type'){var n=Math.floor(acc/48);if(n>0){acc-=n*48;c=Math.min(ph[p].length,c+n);out.textContent=ph[p].slice(0,c);click();if(c===ph[p].length){mode='hold';acc=0}}}
+    if(mode==='type'){var n=Math.floor(acc/48);if(n>0){acc-=n*48;c=Math.min(ph[p].length,c+n);out.textContent=ph[p].slice(0,c);if(c===ph[p].length){mode='hold';acc=0}}}
     else if(mode==='hold'){if(acc>2200){mode='del';acc=0}}
     else{var m=Math.floor(acc/22);if(m>0){acc-=m*22;c=Math.max(0,c-m);out.textContent=ph[p].slice(0,c);if(c===0){p=(p+1)%ph.length;mode='type';acc=0}}}
   });
@@ -130,15 +141,16 @@ var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeou
 
 /* ---------- controls ---------- */
 var bgm=$('#bgm');
+if(bgm)bgm.volume=.5;
 function setPressed(b,on,onText,offText){b.setAttribute('aria-pressed',on);b.textContent=on?onText:offText}
 $('#cReplay').onclick=function(){M.paused&&togglePause();rebuild();hero.go()};
 function togglePause(){M.paused=!M.paused;setPressed($('#cPause'),M.paused,'Play','Pause');
-  if(bgm){if(M.paused)bgm.pause();else if(M.sound)bgm.play().catch(function(){})}}
+  if(bgm){if(M.paused)MUSIC.pause();else if(M.sound)MUSIC.play().catch(function(e){console.error('Could not play the background music:',e)})}syncTypingSound()}
 $('#cPause').onclick=togglePause;
-$('#cSound').onclick=function(){M.sound=!M.sound;setPressed(this,M.sound,'Sound on','Sound off');
-  if(M.sound){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}if(bgm&&!M.paused)bgm.play().catch(function(){})}else if(bgm)bgm.pause()};
+$('#cSound').onclick=function(){M.sound=!M.sound;setPressed(this,M.sound,'Sound off','Sound on');
+  if(M.sound){if(bgm&&!M.paused)MUSIC.play().catch(function(e){console.error('Could not play the background music:',e)})}else if(bgm)MUSIC.pause();syncTypingSound()};
 function applyMotion(){root.classList.toggle('reduce',M.reduced);setPressed($('#cMotion'),M.reduced,'Motion reduced','Reduce motion')}
-$('#cMotion').onclick=function(){M.reduced=!M.reduced;applyMotion();rebuild();if(!M.reduced)hero.go()};
+$('#cMotion').onclick=function(){M.reduced=!M.reduced;applyMotion();rebuild();if(!M.reduced)hero.go();syncTypingSound()};
 applyMotion();
 
 /* ---------- reveal on scroll ---------- */

@@ -19,9 +19,10 @@ To preview locally, run `python3 -m http.server` in this folder and open http://
 - Hero: walk cycle crosses the page while its frames loop, then she opens the laptop and types. The walk loop and the horizontal movement are separate, so speed can be changed without touching the frames (`speed=H*.6` in js/main.js).
 - About: the "laptop pickup" clip plays once when scrolled into view.
 - Footer: she closes the laptop, waves, then walks off to the left. The table and closed laptop stay put (cut from the last frame of the close-laptop sprite).
-- Controls (bottom left): Replay, Pause, Sound, Reduce motion. The system "reduce motion" setting is respected automatically.
+- Home controls (bottom left): Replay, Pause, Sound, Reduce motion. Project pages also have a Sound toggle for the background music. The system "reduce motion" setting is respected automatically.
 - Not used: `Animated_Walking_Woman_Cycle.gif` and `victoria-walk-front.webp`. They are free to use for another scene.
-- Sound is off by default. Key clicks are synthesised, so there is nothing to license. Optional music: see `assets/audio/LICENSE.txt`.
+- Sound is off by default. Turn it on to hear the optional ambient music and the real typing sound while the hero animation is visible and typing. Ambient music resumes from its saved position across home and project pages. Save a Pixabay typing MP3 as `assets/audio/typing.mp3` and record its source and license in `assets/audio/LICENSE.txt`; the MP3 is not included yet.
+- The hero includes two labelled photo placeholders for teaching and research images. Add image files in `assets/img/` and update their figures in `index.html` to use them.
 
 ## Not in the public site
 No application, admissions or institution branding appears in the text, metadata or descriptions.

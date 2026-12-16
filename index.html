@@ -28,11 +28,13 @@
       <h1 id="name">Victoria<br>Soluchukwu<br>Ofuasia</h1>
       <p class="typed" aria-live="off"><span id="typed">I build AI that learns how people learn.</span><span class="caret" aria-hidden="true"></span></p>
       <p class="lede">I research how educational technology can understand individual learners and adapt to them, and I build the software and experiments to test it. I am an electronic and computer engineer from Nigeria.</p>
-      <p class="cta"><a class="btn solid" href="#research">View research</a><a class="btn" href="assets/Victoria_Ofuasia_CV.pdf">Download CV</a></p>
+      <p class="cta"><a class="btn solid" href="#research">View research</a><a class="btn solid" href="#projects">View projects</a><a class="btn" href="assets/Victoria_Ofuasia_CV.pdf">Download CV</a></p>
     </div>
     <div class="hero-photo">
       <figure class="photo tilt-r" data-label="Your photo here"><img src="assets/img/victoria-hero.jpg" alt="Victoria Soluchukwu Ofuasia" onerror="this.remove()"></figure>
-      <figure class="photo small tilt-l" data-label="Mini Soluchi"><img src="assets/img/mini-soluchi-hero.png" alt="Illustration of Mini Soluchi, a younger Victoria with braided hair" onerror="this.remove()"></figure>
+      <figure class="photo small tilt-l" data-label="Mini Soluchi"><img src="assets/img/mini-soluchi-hero.jpg" alt="Illustration of Mini Soluchi, a younger Victoria with braided hair" onerror="this.remove()"></figure>
+      <figure class="photo hero-detail hero-detail-teaching" data-label="Add a teaching photo"></figure>
+      <figure class="photo hero-detail hero-detail-research" data-label="Add a research photo"></figure>
       <p class="hand note-hero">that is me, mid-experiment</p>
     </div>
   </div>
@@ -120,18 +122,20 @@
 <div class="stage foot" id="footStage" aria-hidden="true"></div>
 </main>
 
-<footer class="foot-note wrap"><p>© 2026 Victoria Soluchukwu Ofuasia. Sprite artwork: [ADD credit if needed]. Music by <a href="https://pixabay.com/users/alex-morgan-54692529/?utm_source=link-attribution&amp;utm_medium=referral&amp;utm_campaign=music&amp;utm_content=556675">Alex Morgan</a> from <a href="https://pixabay.com//?utm_source=link-attribution&amp;utm_medium=referral&amp;utm_campaign=music&amp;utm_content=556675">Pixabay</a>.</p></footer>
+<footer class="foot-note wrap"><p>© 2026 Victoria Soluchukwu Ofuasia. Sprite artwork: [ADD credit if needed]. Music by <a href="https://pixabay.com/users/berrydeep-54750654/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=623601">Oleg Motoshin</a> from <a href="https://pixabay.com/music//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=623601">Pixabay</a>.</p></footer>
 
 <div class="ctrl" role="group" aria-label="Animation and sound controls">
   <button type="button" id="cReplay">Replay</button>
   <button type="button" id="cPause" aria-pressed="false">Pause</button>
-  <button type="button" id="cSound" aria-pressed="false">Sound off</button>
+  <button type="button" id="cSound" aria-pressed="false">Sound on</button>
   <button type="button" id="cMotion" aria-pressed="false">Reduce motion</button>
 </div>
-<audio id="bgm" loop preload="none" src="assets/audio/ambient.mp3"></audio>
+<audio id="bgm" loop preload="metadata" src="assets/audio/ambient.mp3"></audio>
+<audio id="typingSound" loop preload="none" src="assets/audio/typing.mp3"></audio>
 
 <script src="js/sprites-manifest.js"></script>
 <script src="js/data.js"></script>
+<script src="js/music.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
