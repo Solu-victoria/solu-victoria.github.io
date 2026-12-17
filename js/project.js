@@ -11,7 +11,7 @@ if(backLink){
   backUrl.hash='projects';
   backLink.href=backUrl.href;
 }
-if(bgm)bgm.volume=.5;
+if(bgm)bgm.volume=.2;
 soundButton.onclick=function(){
   var on=soundButton.getAttribute('aria-pressed')!=='true';
   soundButton.setAttribute('aria-pressed',on);

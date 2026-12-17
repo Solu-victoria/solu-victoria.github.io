@@ -41,7 +41,7 @@ html.reduce .caret{animation:none}
 /* animation stages */
 .stage{position:relative;height:var(--fig);overflow:hidden;margin-top:8px}
 .stage.small{--fig:clamp(200px,28vh,280px);height:var(--fig)}
-.stage .ground{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(155,123,255,.4)}
+.stage .ground{position:absolute; bottom: 0; left: 0; width: 100%; height:1px;background:linear-gradient(90deg,transparent,rgba(155,123,255,.45) 12%,rgba(155,123,255,.45) 88%,transparent)}
 .spr{position:absolute;left:0;bottom:0;background-repeat:no-repeat;transform-origin:0 0;will-change:transform;pointer-events:none}
 .foot{margin-top:24px}
 /* sections */
@@ -77,6 +77,8 @@ blockquote{margin:28px 0 0;font:600 24px/1.3 Syne,sans-serif;color:var(--lav)}
 .kind{font-size:14px;color:var(--mute)}
 .card h3{margin:0}.card h3 a{color:var(--ink);text-decoration:none}.card h3 a::after{content:"";position:absolute;inset:0}
 .card{position:relative}.card:hover{outline:2px solid var(--purple)}
+.card .photo{position:relative;z-index:1}
+.photo img{cursor:zoom-in}
 .card p{margin:0;color:var(--mute);font-size:16px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
 .tag{font-size:13px;line-height:1.3;padding:3px 10px;border-radius:999px;background:#1F2A5C;color:#C9D8FF}
@@ -111,6 +113,18 @@ html.reduce .rv{opacity:1;transform:none;transition:none}
 .proj h2{font-size:26px;margin:40px 0 10px;max-width:none}
 .proj p,.proj li{max-width:66ch}.proj ul{padding-left:20px}
 .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+dialog.lightbox{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:64px 76px 72px;border:0;background:rgba(8,6,18,.96);color:var(--ink);display:none;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr) auto;align-items:center;gap:20px;overflow:hidden}
+dialog.lightbox[open]{display:grid}
+dialog.lightbox::backdrop{background:rgba(8,6,18,.94)}
+.lightbox-figure{grid-column:2;grid-row:1 / 3;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:0;margin:0}
+.lightbox-image{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100dvh - 130px);object-fit:contain;cursor:default}
+.lightbox-caption{margin-top:12px;color:var(--mute);text-align:center;font-size:15px}
+.lightbox-close,.lightbox-prev,.lightbox-next{min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg2);color:var(--ink);font:600 15px "Instrument Sans",system-ui,sans-serif;cursor:pointer}
+.lightbox-close:hover,.lightbox-prev:hover,.lightbox-next:hover{background:var(--bg3)}
+.lightbox-close{position:absolute;top:16px;right:16px}
+.lightbox-prev{grid-column:1;grid-row:1}
+.lightbox-next{grid-column:3;grid-row:1}
+.lightbox-count{position:absolute;bottom:14px;left:0;right:0;margin:0;color:var(--mute);text-align:center;font-size:14px}
 @media(max-width:860px){
  .hero-main,.about-grid,.two{grid-template-columns:1fr;gap:32px}
  .hero-photo{min-height:360px}.hero-photo .tilt-r{width:80%}.typed{min-height:2.6em}
@@ -120,5 +134,12 @@ html.reduce .rv{opacity:1;transform:none;transition:none}
  .tl .more{padding-left:0}
  .ctrl{right:16px}.ctrl button{flex:1}
  .nav nav{gap:16px}
+}
+@media(max-width:600px){
+ dialog.lightbox{padding:64px 12px 72px;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px}
+ .lightbox-prev,.lightbox-next{width:44px;padding:4px;font-size:0}
+ .lightbox-prev::after{content:"‹";font-size:28px}
+ .lightbox-next::after{content:"›";font-size:28px}
+ .lightbox-image{max-height:calc(100dvh - 150px)}
 }
 @media(prefers-reduced-motion:reduce){html:not(.motion-ok) .rv{opacity:1;transform:none;transition:none}}

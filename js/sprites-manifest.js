@@ -16,7 +16,7 @@ window.SPRITES={
  },
  "type": {
   "src": "assets/sprites/type.webp",
-  "n": 8,
+  "n": 9,
   "cw": 327,
   "ch": 523,
   "cx": 72.0,
@@ -25,7 +25,7 @@ window.SPRITES={
  },
  "close": {
   "src": "assets/sprites/close.webp",
-  "n": 8,
+  "n": 9,
   "cw": 327,
   "ch": 523,
   "cx": 72.0,

@@ -65,14 +65,16 @@ var hero=new Scene($('#heroStage'),function(sc){
   ty=mk('type',st,H),wk=mk('walk',st,H),margin=Math.max(12,W*.05),
   left=W-ty.w-margin,tb=tableCut('type',st,ty,left),target=left+SP.type.cx*ty.s,end=target-SP.walk.cx*wk.s;
   ty.place(left);ty.hide();
-  if(M.reduced){wk.hide();tb.hide();ty.show();ty.frame(7);return}
+  if(M.reduced){wk.hide();tb.hide();ty.show();ty.frame(8);return}
   wk.place(-wk.w);
   sc.onGo=function(){
     heroTyping=false;syncTypingSound();
     sc.run(walk(wk,-wk.w,end,1,speed,function(){
       wk.hide();tb.hide();ty.show();
-      heroTyping=true;syncTypingSound();
-      sc.run(seq(ty,[0,1,2,3,4,5,6,7],300,{onDone:function(){sc.run(seq(ty,[6,7],320,{loop:true}))}}));
+      sc.run(seq(ty,[0,1,2,3,4,5,6],300,{
+        onFrame:function(f){if(f===6){heroTyping=true;syncTypingSound()}},
+        onDone:function(){sc.run(seq(ty,[6,8],420,{loop:true}))}
+      }));
     }));
   };
   sc.go();
@@ -92,7 +94,7 @@ var foot=new Scene($('#footStage'),function(sc){
   var waveLeft=bodyX-SP.wave.cx*ws.s;ws.place(waveLeft);
   if(M.reduced){cs.hide();tb.show();ws.show();ws.frame(3);return}
   sc.onGo=function(){
-    var typing=sc.run(seq(cs,[0,1],260,{loop:true}));
+    var typing=sc.run(seq(cs,[1,8],280,{loop:true}));
     sc.run(wait(2400,function(){
       sc.kill(typing);
       sc.run(seq(cs,[2,3,4,5,6,7],260,{onDone:function(){
@@ -122,7 +124,8 @@ if('IntersectionObserver' in window){
   heroInView=hero.visible;syncTypingSound()
 },{passive:true});
 window.addEventListener('load',rebuild);
-var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(rebuild,250)});
+var rt,lastW=window.innerWidth;
+window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){if(window.innerWidth!==lastW){lastW=window.innerWidth;rebuild()}},250)});
 window.addEventListener('load',function(){heroInView=inView(hero.el,.1);syncTypingSound()});
 
 /* ---------- typewriter ---------- */
@@ -141,7 +144,7 @@ window.addEventListener('load',function(){heroInView=inView(hero.el,.1);syncTypi
 
 /* ---------- controls ---------- */
 var bgm=$('#bgm');
-if(bgm)bgm.volume=.5;
+if(bgm)bgm.volume=.2;
 function setPressed(b,on,onText,offText){b.setAttribute('aria-pressed',on);b.textContent=on?onText:offText}
 $('#cReplay').onclick=function(){M.paused&&togglePause();rebuild();hero.go()};
 function togglePause(){M.paused=!M.paused;setPressed($('#cPause'),M.paused,'Play','Pause');
