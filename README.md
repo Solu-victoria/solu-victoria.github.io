@@ -20,6 +20,7 @@ To preview locally, run `python3 -m http.server` in this folder and open http://
 - About: the "laptop pickup" clip plays once when scrolled into view.
 - Footer: she closes the laptop, waves, then walks off to the left. The table and closed laptop stay put (cut from the last frame of the close-laptop sprite).
 - Home controls (bottom left): Replay, Pause, Sound, Reduce motion. Project pages also have a Sound toggle for the background music. The system "reduce motion" setting is respected automatically.
+- The site defaults to the dark theme. Use the Dark/Light selector in the controls to change themes; the choice is saved between pages and visits. On small screens, the section links are inside the hamburger menu. Layouts adapt for phones, tablets and wider screens.
 - Not used: `Animated_Walking_Woman_Cycle.gif` and `victoria-walk-front.webp`. They are free to use for another scene.
 - Sound is off by default. The control says "Turn sound on" or "Turn sound off" to make the action clear. Ambient music resumes from its saved position across home and project pages. The real typing sound plays while the hero animation is visible and typing. Save a Pixabay typing MP3 as `assets/audio/typing.mp3` and record its source and license in `assets/audio/LICENSE.txt`; the MP3 is not included yet.
 - The hero includes two labelled photo placeholders for teaching and research images. Add image files in `assets/img/` and update their figures in `index.html` to use them.
