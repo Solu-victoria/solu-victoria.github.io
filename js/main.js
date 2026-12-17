@@ -130,7 +130,7 @@ window.addEventListener('load',function(){heroInView=inView(hero.el,.1);syncTypi
 
 /* ---------- typewriter ---------- */
 (function(){
-  var out=$('#typed'),ph=["I build AI that learns how people learn.","I study how technology can help people think better.","I teach, build and measure what works for learners."];
+  var out=$('#typed'),ph=["I build AI that learns how people learn.", "I am a human-centred technologist.", "I study how technology can help people think better.","I investigate, measure and build what works for learners."];
   var p=0,c=0,mode='type',acc=0;
   tasks.add(function(dt){
     if(M.reduced){if(out.textContent!==ph[0])out.textContent=ph[0];return}

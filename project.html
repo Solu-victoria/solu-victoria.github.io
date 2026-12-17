@@ -8,10 +8,11 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E0B1F'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%239B7BFF' font-family='Georgia' font-weight='700'%3ES%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Instrument+Sans:wght@400;600&family=Syne:wght@600;800&display=swap" rel="stylesheet">
+<script src="js/theme.js"></script>
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body class="page-project">
-<header class="nav"><a class="brand" href="index.html">Soluchi</a><nav aria-label="Sections"><a href="index.html#projects">All projects</a><a href="index.html#publications">Publications</a><a href="index.html#contact">Contact</a></nav></header>
+<header class="nav"><a class="brand" href="index.html">Soluchi</a><button class="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="siteNav"><span></span><span></span><span></span></button><nav id="siteNav" aria-label="Sections"><a href="index.html#projects">All projects</a><a href="index.html#publications">Publications</a><a href="index.html#contact">Contact</a></nav></header>
 <main class="wrap proj">
   <a class="proj-back" href="index.html#projects">Back to projects</a>
   <div id="proj"></div>
@@ -19,11 +20,17 @@
 <footer class="foot-note wrap"><p><a href="index.html#projects">Back to all projects</a></p><p>© 2026 Victoria Soluchukwu Ofuasia.</p></footer>
 <div class="ctrl" role="group" aria-label="Sound controls">
   <button type="button" id="cSound" aria-pressed="false">Turn sound on</button>
+  <div class="theme-toggle" role="group" aria-label="Color theme">
+    <span class="theme-label">Theme</span>
+    <button type="button" id="themeDark" aria-pressed="true">Dark</button>
+    <button type="button" id="themeLight" aria-pressed="false">Light</button>
+  </div>
 </div>
 <audio id="bgm" loop preload="metadata" src="assets/audio/ambient.mp3"></audio>
 <script src="js/data.js"></script>
 <script src="js/music.js"></script>
 <script src="js/project.js"></script>
 <script src="js/lightbox.js"></script>
+<script src="js/navigation.js"></script>
 </body>
 </html>
