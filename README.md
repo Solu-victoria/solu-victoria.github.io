@@ -12,7 +12,7 @@ To preview locally, run `python3 -m http.server` in this folder and open http://
 - Text for projects, publications and the timeline lives in `js/data.js`. The page text lives in `index.html`.
 - Photos and illustrations: see `assets/img/README.txt`. CV: `assets/Victoria_Ofuasia_CV.pdf`.
 - Check every claim marked [ADD] against your CV before publishing. Nothing was invented, so blanks are blanks.
-- The page shows research themes under each project (the `themes` field). The notes in the brief about specific labs are deliberately not shown anywhere.
+- The page shows research themes under each project (the `themes` field). The Research section also outlines connections with Personal Robots, Cyborg Psychology and Multisensory Intelligence at the MIT Media Lab.
 
 ## Animations (your sprite files)
 - `assets/sprites/*.webp` are your GIFs cut into frame strips; `js/sprites-manifest.js` holds their sizes.
@@ -25,5 +25,3 @@ To preview locally, run `python3 -m http.server` in this folder and open http://
 - Sound is off by default. The control says "Turn sound on" or "Turn sound off" to make the action clear. Ambient music resumes from its saved position across home and project pages. The real typing sound plays while the hero animation is visible and typing. Save a Pixabay typing MP3 as `assets/audio/typing.mp3` and record its source and license in `assets/audio/LICENSE.txt`; the MP3 is not included yet.
 - The hero includes two labelled photo placeholders for teaching and research images. Add image files in `assets/img/` and update their figures in `index.html` to use them.
 
-## Not in the public site
-No application, admissions or institution branding appears in the text, metadata or descriptions.
