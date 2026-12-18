@@ -44,13 +44,13 @@
 </section>
 
 <section id="about" class="sec wrap rv">
-  <h2>I want to know why learning is hard, then build what makes it easier</h2>
+  <h2>What would learning look like if it understood the learner?</h2>
   <div class="about-grid">
     <div class="prose">
-      <p>I have been a learner, a teacher, an engineer and a community organiser, and the same question keeps coming back: why do people struggle with an experience, and what would make it better for them?</p>
-      <p>I care less about what technology can do than about what it can do for people. I want AI that helps people become better thinkers and learners, not only systems that do the thinking for them.</p>
-      <p>[ADD: a short personal story, for example the moment you first taught someone to code, or what made you curious about how people learn.]</p>
-      <blockquote>“Whatever is worth doing is worth doing well.”</blockquote>
+      <p>I've had experiences as a learner where I could sit through a lesson, listen to someone teach, and still not feel taught. You can hear what is being explained, but you don't quite understand it. Sometimes, it takes going back to the material, approaching it differently and finding your own way of making sense of it before things finally click. I've seen this happen to my friends and other learners around me too, and it has made me curious about how we can make learning work better for the people it's meant for.</p>
+      <p>Having been a learner, a teacher, an engineer and a technology community organiser, I've noticed something similar in how people interact with technology. People are often expected to adjust to systems designed for them, even when they don't feel included in how those systems work. I believe this should be a two-way relationship. Also, just as a teacher should learn how a learner learns, technology should also learn from the people who use it and adapt to their needs.</p>
+      <p>This is a big part of why I'm interested in human-centred AI, particularly adaptive AI for education. I want to understand how AI can better understand individual learners, adapt to how they learn and help them become better thinkers, rather than simply doing the thinking for them.</p>
+      <blockquote>"We shouldn't always have to adapt to technology. Technology should also learn to adapt to us."</blockquote>
     </div>
     <div class="scrap" aria-label="Photographs">
       <figure class="photo p1" data-label="Photo: teaching"><img src="assets/img/about-1.jpg" alt="[ADD: describe photo]" onerror="this.remove()"></figure>
@@ -68,25 +68,54 @@
 
 <section id="research" class="sec wrap rv">
   <h2 class="sr-only">Research interests</h2>
-  <p class="bigq">How can we teach a learner while learning how the learner learns?</p>
+  <p class="bigq">How can AI learn how people learn, and use that understanding to teach them better?</p>
   <div class="two">
     <div class="prose">
-      <p>My research direction, which I call <strong>Learning with RL</strong>, asks how reinforcement learning can adapt teaching decisions to diverse learners while continuing to learn about their changing states.</p>
-      <p>Learner states are only partly observable. Engagement, confusion or fatigue have to be inferred from signals such as text, speech, behaviour and, in future, other modalities. I am interested in how those inferences should shape teaching, and in what the teaching does to the learner over time.</p>
+      <p>My research direction, which I call <strong>Learning with RL</strong>, explores how reinforcement learning can help AI systems adapt their teaching to different learners while learning about the people they teach. I'm interested in how AI can understand a learner well enough to respond to their needs, rather than simply delivering information and expecting the learner to adjust. The deeper question for me is how AI can understand people well enough to adapt while supporting their ability to think and learn independently.</p>
+      <p>Learner states are only partially observable. We cannot directly know whether someone is confused, engaged, fatigued or confident just from their responses. We have to infer these states from available signals, such as text, speech, behaviour and other modalities. I want to understand how we can combine these signals to build meaningful representations of learners, account for uncertainty in what we infer, and use that understanding to guide teaching decisions.</p>
     </div>
     <ol class="loop" aria-label="The adaptive teaching loop">
       <li><b>Observe</b> signals from the learner: text, speech, behaviour</li>
-      <li><b>Estimate</b> the learner’s current state, and how sure we are</li>
-      <li><b>Choose</b> a teaching action: hint, simplify, challenge, review, pause</li>
-      <li><b>Watch</b> what changes for the learner, then learn from it</li>
+      <li><b>Infer:</b> Estimate the learner’s current state, and how sure we are about that estimate</li>
+      <li><b>Adapt:</b> Choose a teaching action: hint, simplify, challenge, review, pause</li>
+      <li><b>Evaluate:</b> Observe how the learner responds and what changes over time, then use that information to inform the next decision.</li>
     </ol>
   </div>
+  <figure class="research-figure">
+    <img src="assets/img/multimodal_learner_state_inference.png" alt="Diagram showing text, speech, behaviour, expressions and other signals combined to infer an uncertain learner state and adapt teaching." loading="lazy">
+    <figcaption>Conceptual illustration of how different signals could contribute to learner-state inference and adaptive teaching.</figcaption>
+  </figure>
   <p class="loop-note hand">the outcome feeds back into the next decision</p>
+  <figure class="research-figure">
+    <img src="assets/img/learning_with_rl_framework.png" alt="Learning with RL feedback loop: learner signals inform state inference, teaching policy and instructional actions, then learner response feeds into the next decision." loading="lazy">
+    <figcaption>A continuous feedback loop between understanding the learner and adapting instruction.</figcaption>
+  </figure>
   <div class="two qs">
     <div><h3>Questions I am working on</h3>
-      <ul><li>What counts as a meaningful learner state, and which states can be inferred from which signals?</li><li>How should uncertainty in a state estimate change the next teaching action?</li><li>How do AI tutoring decisions affect curiosity, metacognition and long-term retention?</li><li>[ADD: a question of your own]</li></ul></div>
+      <ul><li>What counts as a meaningful learner state, and which states can be inferred from which signals?</li><li>How can reinforcement learning balance immediate learning progress with longer-term outcomes?</li><li>How do AI tutoring decisions affect curiosity, metacognition and long-term retention?</li><li>How can we evaluate whether adaptive AI actually helps people become better learners, beyond improving their immediate performance?</li></ul></div>
     <div><h3>What experiments have taught me</h3>
-      <p>In simulation, a two-timescale learner model did not improve reward over a single timescale, so I went back and rethought the modelling problem. A language model reading learner text was promising, but text alone could not reliably reveal affective states. Both results moved my questions forward.</p></div>
+      <p>In simulation, a two-timescale learner model did not improve reward over a single-timescale model, making me rethink how I represent learner states. I also experimented with using a language model as a learner-state observer. It showed promise, but text alone could not reliably reveal affective states. Both experiments pushed me to think more carefully about learner modelling, multimodal signals and uncertainty.</p>
+      <figure class="experiment-figure">
+        <div class="plot-placeholder" role="img" aria-label="Experimental plot placeholder for the single-timescale and two-timescale learner model comparison">
+          <span>Experimental plot</span>
+          <small>Single-timescale vs. two-timescale learner models</small>
+          <small>Plot image not yet added</small>
+        </div>
+        <figcaption>Simulation comparison of the single-timescale and two-timescale learner models; the two-timescale model did not improve reward over the single-timescale model in this setup.</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="research-beyond">
+    <h3>Adaptivity beyond education</h3>
+    <div class="research-beyond-grid">
+      <div class="research-beyond-copy">
+        <p>My broader interest is in how AI understands and interacts with people. I'm interested in <span class="research-highlight is-purple">interactive systems that adapt to us</span>, <span class="research-highlight is-blue">how our interactions with AI influence the way we think and behave</span>, and how <span class="research-highlight is-teal">multimodal intelligence can help AI understand us beyond the words we provide</span>.</p>
+        <p>These interests connect with research in <span class="research-highlight is-purple">human-robot interaction and personalised systems</span>, <span class="research-highlight is-blue">the psychology of human-AI interaction</span>, and <span class="research-highlight is-teal">multimodal intelligence</span>. At the MIT Media Lab, I see connections with <span class="research-highlight is-purple">Personal Robots</span>, <span class="research-highlight is-blue">Cyborg Psychology</span> and <span class="research-highlight is-teal">Multisensory Intelligence</span>. I see these as complementary perspectives on a question that matters to me: how can we build technology that understands people, adapts to them and helps them grow?</p>
+      </div>
+      <figure class="research-figure research-connections-figure">
+        <img src="assets/img/ai_understands_and_adapts_to_people.jpeg" alt="Circular diagram connecting three perspectives: understanding people through multimodal intelligence, building around people through human-robot interaction and personalised systems, and understanding consequences through the psychology of human-AI interaction." loading="lazy">
+      </figure>
+    </div>
   </div>
 </section>
 
